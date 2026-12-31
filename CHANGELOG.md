@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Support for Phlex 3. Phlex 2 still works. Your next `bundle update` can move the app to Phlex 3, which drops a content
+  block passed to `new` without raising, so read the [Phlex 3 upgrade guide] first. To stay on Phlex 2, add
+  `gem "phlex", "~> 2"` to your Gemfile.
+
 ## [v0.3.1] - 2026-11-11
 
 ### Changed
@@ -152,6 +158,7 @@ Initial alpha release by the new maintainer [@aaronmallen](https://aaronmallen.d
 
 Initial release, by the previous maintainer [@stephannv](https://github.com/stephannv).
 
+[Phlex 3 upgrade guide]: https://www.phlex.fun/miscellaneous/v3-upgrade
 [usage docs]: https://aaronmallen.dev/github-archive/phlex-hanami/src/branch/main/docs/usage
 [Unreleased]: https://aaronmallen.dev/aaron/phlex-hanami/compare/0.3.1...HEAD
 [v0.3.1]: https://aaronmallen.dev/aaron/phlex-hanami/src/tag/0.3.1

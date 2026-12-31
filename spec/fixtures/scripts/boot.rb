@@ -15,6 +15,7 @@ session = Rack::Test::Session.new(Rack::MockSession.new(Hanami.app))
 
 puts "hanami_view_bundled=#{Hanami.bundled?('hanami-view')}"
 puts "hanami_mailer_bundled=#{Hanami.bundled?('hanami-mailer')}"
+puts "phlex_version=#{Phlex::VERSION}"
 puts "app_view_class=#{TestApp::App['views.posts.index']}"
 puts "app_view_is_class=#{TestApp::App['views.posts.index'].is_a?(Class)}"
 puts "slice_view_class=#{Admin::Slice['views.posts.index']}"

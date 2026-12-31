@@ -76,6 +76,16 @@ RSpec.describe "booting the fixture app" do
     end
   end
 
+  describe "with Phlex 2" do
+    let(:gemfile) { File.expand_path("../fixtures/gemfiles/phlex_2.gemfile", __dir__) }
+
+    it_behaves_like "a working integration"
+
+    it "runs under Phlex 2" do
+      expect(report["phlex_version"]).to start_with("2.")
+    end
+  end
+
   describe "without hanami-mailer bundled" do
     let(:gemfile) { File.expand_path("../fixtures/gemfiles/no_mailer.gemfile", __dir__) }
 

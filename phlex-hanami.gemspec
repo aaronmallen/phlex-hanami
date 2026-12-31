@@ -27,6 +27,6 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "hanami", "~> 3"
-  spec.add_dependency "phlex", "~> 2"
+  spec.add_dependency "phlex", ">= 2", "< 4"
   spec.add_dependency "zeitwerk", "~> 2"
 end

@@ -16,7 +16,7 @@ repository; releases from 0.2.0 on come from here.
 ## Tooling
 
 - Ruby 4 for development. The gem supports Ruby 3.3 and up, so RuboCop targets 3.3.
-- Hanami 3 and Phlex 2. hanami-view is optional, which is why `Phlex::Hanami::Helpers` is opt in.
+- Hanami 3, and Phlex 2 or 3. hanami-view is optional, which is why `Phlex::Hanami::Helpers` is opt in.
 - RSpec for tests, RBS for signatures, RuboCop for style.
 - [mise] manages tools and tasks (@.config/mise.toml). Run `mise tasks` to see them.
 - The repository uses [jj]. Git still works, but `jj` is the tool of record.
