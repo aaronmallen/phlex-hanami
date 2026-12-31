@@ -24,10 +24,9 @@ RSpec.describe "escaping user-supplied strings", type: :request do
     expect(dangerous).not_to be_a(Phlex::SGML::SafeObject)
   end
 
-  # Phlex escapes the quote that could break out of an attribute, but leaves `<` and `>` alone —
-  # inside a quoted attribute value they are inert text, not markup. Asserting the quote is the
-  # property that matters; asserting `&lt;` would just be pinning down Phlex's cosmetics.
+  # The quote is what could break out of an attribute. Phlex 2.4.2 and later also escape `<` and `>`
+  # there and earlier releases do not, so this accepts either.
   it "escapes the quotes that could break out of an attribute" do
-    expect(last_response.body).to include(%(title="<script>alert(&quot;xss&quot;)</script>"))
+    expect(last_response.body).to match(/title="[^"]*alert\(&quot;xss&quot;\)[^"]*"/)
   end
 end
