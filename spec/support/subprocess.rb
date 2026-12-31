@@ -18,7 +18,9 @@ module Subprocess
   # @return [Array(String, String, Process::Status)] stdout, stderr, status
   def self.run(script, gemfile: nil, **env)
     environment = { "HANAMI_ENV" => "test" }.merge(env.transform_keys(&:to_s))
+    # Bundler exports the parent's lockfile too, and the child would resolve against it and rewrite it.
     environment["BUNDLE_GEMFILE"] = gemfile if gemfile
+    environment["BUNDLE_LOCKFILE"] = "#{gemfile}.lock" if gemfile
 
     Open3.capture3(environment, "bundle", "exec", "ruby", File.join(SCRIPTS, script))
   end
