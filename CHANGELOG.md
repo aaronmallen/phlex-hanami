@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.4.0] - 2026-12-31
+
 ### Added
 
 - Support for Phlex 3. Phlex 2 still works. Your next `bundle update` can move the app to Phlex 3, which drops a content
@@ -160,7 +162,8 @@ Initial release, by the previous maintainer [@stephannv](https://github.com/step
 
 [Phlex 3 upgrade guide]: https://www.phlex.fun/miscellaneous/v3-upgrade
 [usage docs]: https://aaronmallen.dev/github-archive/phlex-hanami/src/branch/main/docs/usage
-[Unreleased]: https://aaronmallen.dev/aaron/phlex-hanami/compare/0.3.1...HEAD
+[Unreleased]: https://aaronmallen.dev/aaron/phlex-hanami/compare/0.4.0...HEAD
+[v0.4.0]: https://aaronmallen.dev/aaron/phlex-hanami/compare/0.3.1...0.4.0
 [v0.3.1]: https://aaronmallen.dev/aaron/phlex-hanami/src/tag/0.3.1
 [v0.3.0]: https://aaronmallen.dev/github-archive/phlex-hanami/compare/0.2.2...0.3.0
 [v0.2.2]: https://aaronmallen.dev/github-archive/phlex-hanami/compare/0.2.1...0.2.2
