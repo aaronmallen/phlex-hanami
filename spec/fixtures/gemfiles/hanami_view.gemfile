@@ -4,8 +4,10 @@ source "https://gem.coop"
 
 gemspec path: File.expand_path("../../..", __dir__)
 
-# The point of this Gemfile: exercise the path where Hanami builds the view context itself.
+# The point of this Gemfile: exercise the path where Hanami builds the view context itself, and its
+# helper library. hanami-assets is here because the asset helpers load only when it is bundled.
 gem "hanami-action", "~> 3.0"
+gem "hanami-assets", "~> 3.0"
 gem "hanami-mailer", "~> 3.0"
 gem "hanami-router", "~> 3.0"
 gem "hanami-view", "~> 3.0"

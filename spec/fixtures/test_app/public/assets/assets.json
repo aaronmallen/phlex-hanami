@@ -1,0 +1,8 @@
+{
+  "app.css": { "url": "/assets/app.css" },
+  "app.js": { "url": "/assets/app.js" },
+  "clip.mp3": { "url": "/assets/clip.mp3" },
+  "clip.mp4": { "url": "/assets/clip.mp4" },
+  "favicon.ico": { "url": "/assets/favicon.ico" },
+  "logo.png": { "url": "/assets/logo.png" }
+}

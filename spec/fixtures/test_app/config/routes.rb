@@ -16,6 +16,7 @@ module TestApp
     get "/posts/-/boxed", to: "posts.boxed"
     get "/posts/-/translated", to: "posts.translated"
     get "/posts/-/form", to: "posts.form"
+    get "/posts/-/media", to: "posts.media"
     get "/posts/-/feed", to: "posts.feed"
     get "/posts/-/opted-out", to: "posts.opted_out"
     get "/posts/-/conditional", to: "posts.conditional"

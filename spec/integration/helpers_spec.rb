@@ -4,7 +4,9 @@
 # CSRF callbacks are disabled under `HANAMI_ENV=test`. So this runs in a subprocess with a Gemfile
 # that has hanami-view, in the development environment.
 RSpec.describe "Hanami helpers in a Phlex view" do
-  subject(:body) do
+  subject(:body) { output.fetch("body") }
+
+  let(:output) do
     stdout, stderr, status = Subprocess.run(
       "helpers.rb",
       gemfile: File.expand_path("../fixtures/gemfiles/hanami_view.gemfile", __dir__),
@@ -12,7 +14,19 @@ RSpec.describe "Hanami helpers in a Phlex view" do
     )
     raise "subprocess failed:\n#{stderr}" unless status.success?
 
-    stdout.lines.to_h { |line| line.chomp.split("=", 2) }.fetch("body")
+    stdout.lines.to_h { |line| line.chomp.split("=", 2) }
+  end
+
+  it "renders the asset helpers without `raw`" do
+    expect(output.fetch("media")).to eq(
+      "<title>Media</title>" \
+        '<link href="/assets/favicon.ico" rel="shortcut icon" type="image/x-icon">' \
+        '<link href="/assets/app.css" type="text/css" rel="stylesheet">' \
+        '<script src="/assets/app.js" type="text/javascript"></script>' \
+        '<a href="/posts"><img src="/assets/logo.png" alt="Logo" class="logo"></a>' \
+        '<video src="/assets/clip.mp4"></video>' \
+        '<audio><source src="/assets/clip.mp3"></audio>',
+    )
   end
 
   it "renders a form" do
