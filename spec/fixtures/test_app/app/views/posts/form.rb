@@ -28,6 +28,15 @@ module TestApp
 
           # Phlex's own `tag` must survive being mixed with Hanami's.
           tag(:custom_element, id: "phlex-tag") { "still Phlex" }
+
+          links
+        end
+
+        private
+
+        # `link_to` calls `tag` with no arguments and expects Hanami's tag builder back.
+        def links
+          raw(link_to("All posts", "/posts"))
         end
       end
     end

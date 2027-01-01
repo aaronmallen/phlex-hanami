@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Hanami's `favicon_tag`, `image_tag`, `javascript_tag`, `stylesheet_tag`, `video_tag`, `audio_tag`, `link_to` and
+  `csrf_meta_tags` work in a view that includes `Phlex::Hanami::Helpers`. Each one raised `ArgumentError`, because it
+  calls `tag` with no arguments and got Phlex's `tag` instead of Hanami's tag builder.
+
 ## [v0.4.0] - 2026-12-31
 
 ### Added

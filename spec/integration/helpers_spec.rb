@@ -44,6 +44,10 @@ RSpec.describe "Hanami helpers in a Phlex view" do
     expect(body).to include(%(<custom-element id="phlex-tag">still Phlex</custom-element>))
   end
 
+  it "gives Hanami's helpers the tag builder they get from a bare `tag`" do
+    expect(body).to include(%(<a href="/posts">All posts</a>))
+  end
+
   it "keeps Phlex's own `raw`, which Hanami's EscapeHelper would otherwise shadow" do
     expect(body).not_to be_empty
     expect(body).to include("</form>")

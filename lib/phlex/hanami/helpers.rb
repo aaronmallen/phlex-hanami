@@ -50,11 +50,18 @@ module Phlex
 
       # Phlex's implementations, mixed back in over Hanami's.
       #
+      # A call with no positional argument goes to Hanami's. Phlex's methods always take one, and
+      # Hanami's own helpers call a bare `tag` to get their tag builder.
+      #
       # @api private
       # @since 0.2.0
       PhlexMethods = ::Module.new do
         OVERRIDDEN_METHODS.each do |name, method|
-          define_method(name) { |*args, **options, &block| method.bind_call(self, *args, **options, &block) }
+          define_method(name) do |*args, **options, &block|
+            next super(**options, &block) if args.empty?
+
+            method.bind_call(self, *args, **options, &block)
+          end
         end
       end #: Module
 

@@ -76,4 +76,5 @@ Most of the library duplicates something Phlex already does better, since Phlex 
 tag builder. Reach for `form_for`, `format_number` and the asset helpers, and write the rest as ordinary Phlex.
 
 Two of Hanami's helpers share a name with a Phlex method: `raw` and `tag`. Phlex's win. Hanami's `raw` returns a
-string, so letting it through would break the one method you need in order to render a helper's output at all.
+string, so letting it through would break the one method you need in order to render a helper's output at all. A bare
+`tag`, with no arguments, still returns Hanami's tag builder, because `favicon_tag`, `link_to` and others build on it.
