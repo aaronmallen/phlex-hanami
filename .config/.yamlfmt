@@ -2,6 +2,7 @@ gitignore_excludes: true
 exclude:
   - .mise
   - .mise-data
+  - .serena
   - coverage
   - pkg
   - tmp
