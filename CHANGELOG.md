@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.5.0] - 2027-01-01
+
 ### Changed
 
 - With `Phlex::Hanami::Helpers`, `form_for` and Hanami's other markup helpers write to the page, so they no longer need
@@ -174,7 +176,8 @@ Initial release, by the previous maintainer [@stephannv](https://github.com/step
 
 [Phlex 3 upgrade guide]: https://www.phlex.fun/miscellaneous/v3-upgrade
 [usage docs]: https://aaronmallen.dev/github-archive/phlex-hanami/src/branch/main/docs/usage
-[Unreleased]: https://aaronmallen.dev/aaron/phlex-hanami/compare/0.4.0...HEAD
+[Unreleased]: https://aaronmallen.dev/aaron/phlex-hanami/compare/0.5.0...HEAD
+[v0.5.0]: https://aaronmallen.dev/aaron/phlex-hanami/compare/0.4.0...0.5.0
 [v0.4.0]: https://aaronmallen.dev/aaron/phlex-hanami/compare/0.3.1...0.4.0
 [v0.3.1]: https://aaronmallen.dev/aaron/phlex-hanami/src/tag/0.3.1
 [v0.3.0]: https://aaronmallen.dev/github-archive/phlex-hanami/compare/0.2.2...0.3.0
