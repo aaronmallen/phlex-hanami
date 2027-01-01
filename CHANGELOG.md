@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- With `Phlex::Hanami::Helpers`, `form_for` and Hanami's other markup helpers write to the page, so they no longer need
+  `raw`. `raw(form_for(...))` still works. `form_for` now returns nil, so if you use its result as a string, wrap the
+  call in `capture`. A block given to one of these helpers can write Phlex markup.
+
 ### Fixed
 
 - Hanami's `favicon_tag`, `image_tag`, `javascript_tag`, `stylesheet_tag`, `video_tag`, `audio_tag`, `link_to` and

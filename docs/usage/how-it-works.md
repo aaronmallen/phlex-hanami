@@ -73,7 +73,8 @@ request left out.
 Phlex escapes by default. Hanami's helpers return `SafeString`s meant to be interpolated into a template, so
 `Hanami::View::HTML::SafeString` is marked as a Phlex safe object and emitted without escaping twice. Where
 Hanami's helper library defines `raw` and `tag`, which Phlex already owns, Phlex's implementations are mixed back
-in over them.
+in over them. Helpers that build markup, such as `form_for` and `favicon_tag`, pass their result to `raw`, because
+Phlex drops a returned string once a block has written anything.
 
 ## Code reloading takes care of itself
 

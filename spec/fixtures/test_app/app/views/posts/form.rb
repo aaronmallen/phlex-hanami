@@ -36,7 +36,10 @@ module TestApp
 
         # `link_to` calls `tag` with no arguments and expects Hanami's tag builder back.
         def links
-          raw(link_to("All posts", "/posts"))
+          link_to("All posts", "/posts")
+          link_to("/drafts") { em { "Drafts & more" } }
+          link_to("/tags") { "Tags & more" }
+          span { capture { link_to("Help", "/help") }.upcase }
         end
       end
     end

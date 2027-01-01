@@ -53,22 +53,40 @@ module MyApp
 end
 ```
 
-The helpers build strings to interpolate into a template. Phlex writes to a buffer instead, so pass their output
-to `raw`:
+The helpers that build markup write it to the page, as Phlex's own elements do. That covers `form_for`, `link_to`,
+`csrf_meta_tags`, `favicon_tag`, `image_tag`, `javascript_tag`, `stylesheet_tag`, `video_tag` and `audio_tag`:
 
 ```ruby
 class Edit < MyApp::View
   def initialize(post:) = @post = post
 
   def view_template
-    raw(form_for("post", path(:post, id: @post.id), values: { post: @post }, method: :patch) do |f|
+    form_for("post", path(:post, id: @post.id), values: { post: @post }, method: :patch) do |f|
       f.label("Title", for: :title) + f.text_field(:title) + f.submit("Save")
-    end)
+    end
 
     p { format_number(@post.view_count) }
   end
 end
 ```
+
+The form builder's methods, such as `f.label`, still return strings. Join them as above, or pass each one to `raw` when
+the block writes Phlex markup too:
+
+```ruby
+form_for("post", path(:posts)) do |f|
+  div(class: "field") { raw f.text_field(:title) }
+  raw f.submit("Save")
+end
+```
+
+To get a markup helper's output as a string, wrap it in `capture`:
+
+```ruby
+f.submit("Save") + capture { link_to("Back", "/") }
+```
+
+The rest, such as `format_number` and `asset_url`, return a value.
 
 `form_for` writes the CSRF token and the method override into the form for you.
 

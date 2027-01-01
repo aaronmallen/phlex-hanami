@@ -7,6 +7,8 @@ module Phlex
 
       PhlexMethods: Module
 
+      OutputHelpers: Module
+
       def self.included: (singleton(::Phlex::SGML)) -> void
     end
   end

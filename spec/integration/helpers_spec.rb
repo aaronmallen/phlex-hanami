@@ -48,6 +48,23 @@ RSpec.describe "Hanami helpers in a Phlex view" do
     expect(body).to include(%(<a href="/posts">All posts</a>))
   end
 
+  it "writes a helper's output once, with or without `raw`" do
+    expect(body.scan("<form ").size).to eq(1)
+    expect(body.scan(%(<a href="/posts">)).size).to eq(1)
+  end
+
+  it "puts Phlex markup from a helper's block inside the helper's element" do
+    expect(body).to include(%(<a href="/drafts"><em>Drafts &amp; more</em></a>))
+  end
+
+  it "escapes a string a helper's block returns" do
+    expect(body).to include(%(<a href="/tags">Tags &amp; more</a>))
+  end
+
+  it "hands the output back as a string through `capture`" do
+    expect(body).to include("<span>&lt;A HREF=&quot;/HELP&quot;&gt;HELP&lt;/A&gt;</span>")
+  end
+
   it "keeps Phlex's own `raw`, which Hanami's EscapeHelper would otherwise shadow" do
     expect(body).not_to be_empty
     expect(body).to include("</form>")
