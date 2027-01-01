@@ -75,8 +75,10 @@ We follow responsible disclosure practices:
 
 | Version | Support |
 |:-------:|:-------:|
-|  0.2.x  |   ✅    |
-|  < 0.2  |   ❌    |
+|  0.5.x  |   ✅    |
+|  0.4.x  |   ✅    |
+|  0.3.x  |   ✅    |
+|  < 0.3  |   ❌    |
 
 ### Key
 
